@@ -1,0 +1,48 @@
+# Keeps one permanent download link pointing at the newest Magpie for Android:
+# https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-latest/Magpie.apk
+name: Magpie permanent link
+
+on:
+  push:
+    branches: [main]
+    paths: [magpie/latest.json, .github/workflows/magpie-latest.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: magpie-latest
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: magpie-latest
+    steps:
+      - name: Point the link at the newest version
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/magpie/latest.json?ref=main" -H "Accept: application/vnd.github.raw" > latest.json
+          jq -e '[.platforms.android.files[] | select(.name | test("^Magpie-v[0-9.]+[.]apk$"))][0]' latest.json > file.json
+          NAME=$(jq -r .name file.json); DIGEST=$(jq -r .digest file.json); VERSION=${NAME#Magpie-v}; VERSION=${VERSION%.apk}
+          curl -fsSL --retry 3 -o Magpie.apk "$(jq -r .url file.json)"
+          [ "sha256:$(sha256sum Magpie.apk | cut -d' ' -f1)" = "$DIGEST" ] || { echo "::error::$NAME does not match latest.json"; exit 1; }
+
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target main --latest=false --title "Magpie" --notes ""
+          REL=$(gh api "repos/$GH_REPO/releases/tags/$TAG")
+          ID=$(jq .id <<<"$REL")
+          OLD=$(jq -r '.assets[] | select(.name == "Magpie.apk") | .id' <<<"$REL")
+          if [ "$(jq -r '.assets[] | select(.name == "Magpie.apk") | .digest' <<<"$REL")" = "$DIGEST" ]; then
+            echo "Already $VERSION"
+          else
+            # Upload beside the old file, then swap, so the link is only missing for a moment.
+            for a in $(jq -r '.assets[] | select(.name != "Magpie.apk") | .id' <<<"$REL"); do gh api -X DELETE "repos/$GH_REPO/releases/assets/$a"; done
+            NEW=$(curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive" \
+              --data-binary @Magpie.apk "https://uploads.github.com/repos/$GH_REPO/releases/$ID/assets?name=next.apk" | jq .id)
+            [ -z "$OLD" ] || gh api -X DELETE "repos/$GH_REPO/releases/assets/$OLD"
+            gh api -X PATCH "repos/$GH_REPO/releases/assets/$NEW" -f name=Magpie.apk --jq .browser_download_url
+          fi
+          gh api -X PATCH "repos/$GH_REPO/releases/$ID" -f name="Magpie (newest: $VERSION)" -f make_latest=false --jq .name
