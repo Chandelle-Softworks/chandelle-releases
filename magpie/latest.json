@@ -1,0 +1,17 @@
+{
+  "name": "Magpie",
+  "platforms": {
+    "android": {
+      "version": "0.10.0",
+      "tag": "magpie-v0.10.0",
+      "files": [
+        {
+          "name": "Magpie-v0.10.0.apk",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.10.0/Magpie-v0.10.0.apk",
+          "size": 744716,
+          "digest": "sha256:f6af9164562bff5e9024f962e9b87113cadccb63cec90e78b335e951023b5f2d"
+        }
+      ]
+    }
+  }
+}
