@@ -2,6 +2,6 @@
 
 ## Android
 
-Version 0.10.0
+Version 0.10.1
 
-- [Magpie-v0.10.0.apk](https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.10.0/Magpie-v0.10.0.apk) (727 KB)
+- [Magpie-v0.10.1.apk](https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.10.1/Magpie-v0.10.1.apk) (727 KB)
