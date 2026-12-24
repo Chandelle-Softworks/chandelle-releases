@@ -2,14 +2,26 @@
   "name": "Magpie",
   "platforms": {
     "android": {
-      "version": "0.20.0",
-      "tag": "magpie-v0.20.0",
+      "version": "0.21.0",
+      "tag": "magpie-v0.21.0",
       "files": [
         {
-          "name": "Magpie-v0.20.0.apk",
-          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.20.0/Magpie-v0.20.0.apk",
+          "name": "Magpie-v0.21.0.apk",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.0/Magpie-v0.21.0.apk",
           "size": 12318661,
-          "digest": "sha256:68bee84a8a185d9d17edfade7ba8b61f992a85de40e7ee3ae47c1803c96b3602"
+          "digest": "sha256:2ed66b28dd3a25f6f72c36721a74d7fa623fc36a078f367d579abe1e0bfe34b4"
+        }
+      ]
+    },
+    "windows": {
+      "version": "0.21.0",
+      "tag": "magpie-v0.21.0",
+      "files": [
+        {
+          "name": "Magpie-Setup-v0.21.0.exe",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.0/Magpie-Setup-v0.21.0.exe",
+          "size": 12862398,
+          "digest": "sha256:4aca5336a55618211a6f6fd0d2038e083026b7dda802c8090c70427dce9091c0"
         }
       ]
     }
