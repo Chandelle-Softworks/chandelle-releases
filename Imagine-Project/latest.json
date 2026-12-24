@@ -1,0 +1,23 @@
+{
+  "name": "Imagine",
+  "platforms": {
+    "windows": {
+      "version": "1.5",
+      "tag": "Imagine-Project-v1.5",
+      "files": [
+        {
+          "name": "Imagine-Setup.exe",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/Imagine-Project-v1.5/Imagine-Setup.exe",
+          "size": 491520,
+          "digest": "sha256:a6852b602cd87da8c23cd30c0451c810e0bb7d97939fbba6a52de1fde03ac5ea"
+        },
+        {
+          "name": "Imagine.Spoke.exe",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/Imagine-Project-v1.5/Imagine.Spoke.exe",
+          "size": 32256,
+          "digest": "sha256:702efa20df4b3c89c2bd143287d8f7e28e968d1fcd4f6ce87654a8be5c0b54d5"
+        }
+      ]
+    }
+  }
+}
