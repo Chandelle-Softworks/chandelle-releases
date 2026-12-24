@@ -14,14 +14,14 @@
       ]
     },
     "windows": {
-      "version": "0.21.0",
-      "tag": "magpie-v0.21.0",
+      "version": "0.21.1",
+      "tag": "magpie-v0.21.1",
       "files": [
         {
-          "name": "Magpie-Setup-v0.21.0.exe",
-          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.0/Magpie-Setup-v0.21.0.exe",
-          "size": 12862398,
-          "digest": "sha256:4aca5336a55618211a6f6fd0d2038e083026b7dda802c8090c70427dce9091c0"
+          "name": "Magpie-Setup-v0.21.1.exe",
+          "url": "https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.1/Magpie-Setup-v0.21.1.exe",
+          "size": 12862994,
+          "digest": "sha256:535967ecc129887791344357ebd478b102f8a22cb07c0a1983ad08a9d1e97822"
         }
       ]
     }
