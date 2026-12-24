@@ -8,6 +8,6 @@ Version 0.21.0
 
 ## Windows
 
-Version 0.21.0
+Version 0.21.1
 
-- [Magpie-Setup-v0.21.0.exe](https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.0/Magpie-Setup-v0.21.0.exe) (12.3 MB)
+- [Magpie-Setup-v0.21.1.exe](https://github.com/Chandelle-Softworks/chandelle-releases/releases/download/magpie-v0.21.1/Magpie-Setup-v0.21.1.exe) (12.3 MB)
